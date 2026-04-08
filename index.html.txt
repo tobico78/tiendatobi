@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HogarPlus - Todo para tu Hogar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fafafa;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .logo span {
+            color: #2c3e50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e67e22;
+        }
+
+        .cart {
+            background: #e67e22;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: #e67e22;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 2rem 5%;
+            background: white;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        /* Productos */
+        .products {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .category {
+            color: #e67e22;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            color: #e67e22;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 1rem;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #219a52;
+            transform: scale(1.02);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 1rem 2rem;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-section h3 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+            color: #aaa;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                gap: 1rem;
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Hogar<span>Plus</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <h1>Todo para tu Hogar</h1>
+        <p>Descubre nuestra colección de productos que harán tu vida más fácil y tu hogar más hermoso</p>
+        <a href="#productos" class="btn">Ver Catálogo</a>
+    </section>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature">🚚 Envío Gratis en +$50</div>
+        <div class="feature">🔄 Devolución 30 días</div>
+        <div class="feature">🔒 Pago 100% Seguro</div>
+        <div class="feature">💬 Soporte 24/7</div>
+    </div>
+
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <p class="section-subtitle">Calidad y diseño para cada espacio de tu hogar</p>
+        
+        <div class="grid">
+            
+            <!-- Producto 1 -->
+            <div class="card">
+                <span class="badge">-20%</span>
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400" alt="Sofá">
+                <div class="card-body">
+                    <div class="category">Sala</div>
+                    <h3>Sofá Moderno 3 Plazas</h3>
+                    <p>Sofá cómodo con tapizado de lino gris, perfecto para tu sala de estar</p>
+                    <div class="price-row">
+                        <span class="price">$599.99</span>
+                        <span class="old-price">$749.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Sofá Moderno 3 Plazas')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400" alt="Lámpara">
+                <div class="card-body">
+                    <div class="category">Iluminación</div>
+                    <h3>Lámpara de Pie Minimalista</h3>
+                    <p>Diseño escandinavo con luz ajustable, ideal para lectura</p>
+                    <div class="price-row">
+                        <span class="price">$129.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Lámpara de Pie Minimalista')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="card">
+                <span class="badge">Nuevo</span>
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400" alt="Cocina">
+                <div class="card-body">
+                    <div class="category">Cocina</div>
+                    <h3>Set de Ollas Premium</h3>
+                    <p>5 piezas antiadherentes con mango ergonómico, aptas para inducción</p>
+                    <div class="price-row">
+                        <span class="price">$189.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Set de Ollas Premium')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400" alt="Cama">
+                <div class="card-body">
+                    <div class="category">Dormitorio</div>
+                    <h3>Juego de Sábanas King</h3>
+                    <p>100% algodón egipcio, 600 hilos, sensación de hotel de lujo</p>
+                    <div class="price-row">
+                        <span class="price">$89.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Juego de Sábanas King')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="card">
+                <span class="badge">-15%</span>
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" alt="Baño">
+                <div class="card-body">
+                    <div class="category">Baño</div>
+                    <h3>Set de Toallas Spa</h3>
+                    <p>6 piezas 100% algodón turco, ultra absorbentes y suaves</p>
+                    <div class="price-row">
+                        <span class="price">$79.99</span>
+                        <span class="old-price">$93.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Set de Toallas Spa')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400" alt="Organizador">
+                <div class="card-body">
+                    <div class="category">Organización</div>
+                    <h3>Organizador de Closet</h3>
+                    <p>Sistema modular con 10 compartimentos, fácil de instalar</p>
+                    <div class="price-row">
+                        <span class="price">$49.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Organizador de Closet')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 7 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400" alt="Lámpara mesa">
+                <div class="card-body">
+                    <div class="category">Decoración</div>
+                    <h3>Lámpara de Mesa Vintage</h3>
+                    <p>Base de cerámica con pantalla de tela, perfecta para mesita de noche</p>
+                    <div class="price-row">
+                        <span class="price">$59.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Lámpara de Mesa Vintage')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 8 -->
+            <div class="card">
+                <span class="badge">Popular</span>
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400" alt="Espejo">
+                <div class="card-body">
+                    <div class="category">Decoración</div>
+                    <h3>Espejo Decorativo Pared</h3>
+                    <p>80cm diámetro, marco dorado, ideal para entrada o sala</p>
+                    <div class="price-row">
+                        <span class="price">$119.99</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart('Espejo Decorativo Pared')">Añadir al Carrito</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Recibe Ofertas Exclusivas</h2>
+        <p>Suscríbete y obtén 10% de descuento en tu primera compra</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('¡Gracias por suscribirte!')">
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <button type="submit" class="newsletter-btn">Suscribirse</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>HogarPlus</h3>
+                <p style="color: #aaa; line-height: 1.6;">Transformamos casas en hogares con productos de calidad y diseño.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <ul>
+                    <li>Sala</li>
+                    <li>Dormitorio</li>
+                    <li>Cocina</li>
+                    <li>Baño</li>
+                    <li>Decoración</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ayuda</h3>
+                <ul>
+                    <li>Envíos y Entregas</li>
+                    <li>Devoluciones</li>
+                    <li>Preguntas Frecuentes</li>
+                    <li>Términos y Condiciones</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📍 Av. Principal 123, Ciudad</li>
+                    <li>📞 +1 234 567 890</li>
+                    <li>✉️ hola@hogarplus.com</li>
+                    <li>🕐 Lun-Vie: 9am - 6pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HogarPlus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Producto añadido al carrito ✓</div>
+
+    <script>
+        let cartCount = 0;
+        
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            showToast(productName + ' añadido al carrito ✓');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+</html>
